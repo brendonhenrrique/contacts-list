@@ -1,11 +1,13 @@
 const express = require('express');
 const route = express.Router();
+
 const homeConstroller = require('./src/controllers/homeController');
-const contatoController = require('./src/controllers/contatoController');
+const loginController = require('./src/controllers/loginController');
 
-route.get('/', homeConstroller.paginaInicial);
-route.post('/', homeConstroller.trataPost);
+// Rotas da home
+route.get('/', homeConstroller.index);
 
-route.get('/contato', contatoController.paginaInicial);
+// Rotas de login
+route.get('/login/index', loginController.index)
 
 module.exports = route;
