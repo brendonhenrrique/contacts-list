@@ -1,12 +1,12 @@
 const { type } = require('os');
-const path = require('path'); // CommonJS - padrão do node
+const path = require('path');
 
 module.exports = {
-    mode: 'production', // modo
-    entry: './frontend/main.js', // arquivo de entrada
+    mode: 'production',
+    entry: './frontend/main.js',
     output: {
-        path: path.resolve(__dirname, 'public', 'assets', 'js'), // pendindo para o node resolver e achar o arquivo js, passando o nome das pastas para ele
-        filename: 'bundle.js' // o arquivo final
+        path: path.resolve(__dirname, 'public', 'assets', 'js'),
+        filename: 'bundle.js'
     },
     module: {
         rules: [{
@@ -25,5 +25,5 @@ module.exports = {
             use: ['style-loader', 'css-loader']
         }]
     },
-    devtool: 'source-map' // faz um mapeamento para ver no navegador
+    devtool: 'source-map'
 };

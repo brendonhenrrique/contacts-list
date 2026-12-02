@@ -21,24 +21,22 @@ const csrf = require('csurf');
 const { middlewareGlobal, checkCsrfError, csrfMiddleware } = require('./src/middlewares/middleware')
 
 app.use(helmet());
-// 1. Faz o Express entender dados enviados por formulários HTML (<form>)
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(express.static(path.resolve(__dirname, 'public')));
 
 // Configuração das opções da sessão
 const sessionOptions = session({
-    secret: 'texto-secreto-aleatorio-da-sua-aplicacao', // Assina o cookie para evitar adulteração
-    store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }), // Salva no MongoDB Atlas
+    secret: 'texto-secreto-aleatorio-da-sua-aplicacao',
+    store: MongoStore.create({ mongoUrl: process.env.MONGODB_URI }),
     resave: false,
     saveUninitialized: false,
     cookie: {
-        maxAge: 1000 * 60 * 60 * 24 * 7, // Tempo de vida do cookie: 7 dias em milissegundos
-        httpOnly: true // Impede que scripts JS no navegador acessem o cookie (segurança contra XSS)
+        maxAge: 1000 * 60 * 60 * 24 * 7,
+        httpOnly: true 
     }
 });
 
-// Ativa os middlewares ANTES de app.use(routes)
 app.use(sessionOptions);
 app.use(flash());
 
@@ -46,7 +44,7 @@ app.set('views', path.resolve(__dirname, 'src', 'views'));
 app.set('view engine', 'ejs');
 
 app.use(csrf());
-// Nossos próprios middlewares
+
 app.use(middlewareGlobal);
 app.use(checkCsrfError);
 app.use(csrfMiddleware);
