@@ -1,0 +1,16 @@
+<%- include('includes/head'); %>
+
+<section class="container">
+  <h1><%= umaVariavelLocal %></h1>
+  
+  <form action="/" method="post">
+    <%#  csrfToken  guarda o token do formulario e cria um novo quando atualiza a página %>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>"> 
+    <label>Cliente</label>
+    <input type="text" name="cliente">
+    <button>Submit</button>
+  </form>
+</section>
+
+
+<%- include('includes/footer'); %>
